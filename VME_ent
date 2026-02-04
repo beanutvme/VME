@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERSATILE MINDS ENT | Underground Vanguard</title>
+    <meta name="description" content="VME: Where Southern Soul meets Hip Hop innovation. The underground vanguard for bold, forward-thinking sound.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Archivo:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #111111;
+            --red: #C00000;
+            --white: #FFFFFF;
+            --gray: #2A2A2A;
+            --gray-light: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* KINETIC TYPOGRAPHY */
+        .kinetic-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        /* RED GLOW EFFECT */
+        .red-glow {
+            box-shadow: 0 0 20px rgba(192, 0, 0, 0.5),
+                        0 0 40px rgba(192, 0, 0, 0.3),
+                        0 0 60px rgba(192, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .red-glow:hover {
+            box-shadow: 0 0 30px rgba(192, 0, 0, 0.8),
+                        0 0 60px rgba(192, 0, 0, 0.5),
+                        0 0 90px rgba(192, 0, 0, 0.3);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(192, 0, 0, 0.6),
+                        0 0 40px rgba(192, 0, 0, 0.3);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--red);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--red);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(192, 0, 0, 0.15), transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(192, 0, 0, 0.1), transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            color: var(--red);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 12vw, 9rem);
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            color: var(--red);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #CCCCCC;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.8s;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid var(--red);
+            transition: all 0.3s ease;
+            clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--red);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                transform: translateY(30px);
+            }
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 4px;
+            background: var(--red);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #999;
+            max-width: 700px;
+            margin-top: 2rem;
+        }
+
+        /* ARTIST GRID */
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .artist-card {
+            background: var(--gray);
+            border: 2px solid transparent;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .artist-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(192, 0, 0, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .artist-card:hover {
+            border-color: var(--red);
+            transform: translateY(-5px);
+        }
+
+        .artist-card:hover::before {
+            left: 100%;
+        }
+
+        .artist-badge {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+
+        .artist-name {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .artist-aka {
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .artist-genre {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .artist-bio {
+            color: #CCC;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .artist-bio.expanded {
+            max-height: none;
+        }
+
+        .artist-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 0.65rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--red);
+            background: transparent;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background: var(--red);
+            transform: translateX(3px);
+        }
+
+        /* FEATURED SECTION */
+        .featured {
+            background: var(--gray);
+            padding: 4rem;
+            margin: 4rem 0;
+            position: relative;
+            border-left: 4px solid var(--red);
+        }
+
+        .featured::before {
+            content: 'FEATURED';
+            position: absolute;
+            top: -1rem;
+            left: 2rem;
+            background: var(--black);
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--red);
+        }
+
+        /* MUSIC PLAYERS */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .player-card {
+            background: var(--gray);
+            padding: 1.5rem;
+            border: 1px solid var(--gray-light);
+            transition: all 0.3s ease;
+        }
+
+        .player-card:hover {
+            border-color: var(--red);
+        }
+
+        .player-card iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+            border-radius: 0;
+        }
+
+        /* STORE GRID */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--gray);
+            border: 2px solid transparent;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--red);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--red);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: var(--red);
+            font-weight: 900;
+            margin: 1rem 0;
+        }
+
+        .product-type {
+            display: inline-block;
+            background: rgba(192, 0, 0, 0.2);
+            color: var(--red);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* NEWS GRID */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--gray);
+            border-left: 4px solid var(--red);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateX(5px);
+            background: var(--gray-light);
+        }
+
+        .news-date {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .news-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .news-body {
+            color: #CCC;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* EVENTS */
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            background: var(--gray);
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            gap: 2rem;
+            padding: 2rem;
+            align-items: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            border-color: var(--red);
+        }
+
+        .event-date {
+            text-align: center;
+            border-right: 2px solid var(--red);
+            padding-right: 2rem;
+        }
+
+        .event-date .day {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--red);
+        }
+
+        .event-date .month {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .event-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-info .venue {
+            color: #999;
+        }
+
+        /* VIDEO GRID */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border: 2px solid var(--gray-light);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            border-color: var(--red);
+        }
+
+        .video-card iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* CONTACT SECTION */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: var(--gray);
+            padding: 3rem;
+            border-top: 4px solid var(--red);
+        }
+
+        .contact-card h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        input, textarea {
+            background: var(--black);
+            border: 2px solid var(--gray-light);
+            color: var(--white);
+            padding: 1rem;
+            font-size: 1rem;
+            font-family: 'Archivo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Mailchimp Form Enhancements */
+        #mc_embed_signup input.email:focus,
+        #mc_embed_signup input[type="text"]:focus {
+            border-color: var(--red) !important;
+            box-shadow: 0 0 10px rgba(192, 0, 0, 0.3);
+        }
+
+        #mc_embed_signup .button {
+            background-color: var(--red);
+        }
+
+        #mce-success-response {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4CAF50;
+            padding: 1rem;
+            border-radius: 0;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        #mce-error-response {
+            background: rgba(192, 0, 0, 0.2);
+            border: 2px solid var(--red);
+            padding: 1rem;
+            border-radius: 0;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--black);
+            border-top: 2px solid var(--red);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--red);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray);
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--gray);
+            border: 2px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--red);
+            border-color: var(--red);
+            transform: translateY(-3px);
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .artist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                grid-template-columns: 1fr;
+            }
+
+            .event-date {
+                border-right: none;
+                border-bottom: 2px solid var(--red);
+                padding-right: 0;
+                padding-bottom: 1rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* CART BADGE */
+        .cart-badge {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--red);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .cart-badge:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--white);
+            color: var(--black);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* LOADING ANIMATION */
+        .load-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .load-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                VERSATILE MINDS <span>ENT</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#roster">ROSTER</a></li>
+                <li><a href="#music">MUSIC</a></li>
+                <li><a href="#store">STORE</a></li>
+                <li><a href="#news">NEWS</a></li>
+                <li><a href="#events">EVENTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+            <a href="#newsletter" class="nav-cta">JOIN THE MOVEMENT</a>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">THE UNDERGROUND VANGUARD</div>
+            <h1 class="kinetic-title hero-title text-glow">VERSATILE<br>MINDS</h1>
+            <div class="kinetic-title hero-subtitle">ENTERTAINMENT</div>
+            <p class="hero-description">
+                Where Southern Soul collides with Hip Hop innovation. The definitive platform for bold, forward-thinking sound. 
+                We don't just display artists—we perform them.
+            </p>
+            <div class="hero-ctas">
+                <a href="#roster" class="btn btn-primary red-glow">EXPLORE ROSTER</a>
+                <a href="#music" class="btn btn-secondary">STREAM NOW</a>
+                <a href="#contact" class="btn btn-secondary">BOOK US</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ARTIST ROSTER -->
+    <section id="roster">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">THE ROSTER</h2>
+            <p class="section-subtitle">
+                Five artists. One mission. Redefining what Southern music can be when you combine soul, hip hop, and uncompromising vision.
+            </p>
+        </div>
+
+        <div class="artist-grid">
+            <!-- LIL DADDY -->
+            <div class="artist-card red-glow">
+                <span class="artist-badge">FLAGSHIP ARTIST</span>
+                <h3 class="kinetic-title artist-name">LIL DADDY</h3>
+                <div class="artist-aka">aka Mr. Versatile</div>
+                <div class="artist-genre">Southern Soul / Hip Hop / Blues</div>
+                <div class="artist-bio">
+                    <p>Hailing from Baton Rouge, Louisiana, Mr. Versatile—also known as Lil Daddy—is a seasoned artist whose sound blends Southern Soul, Blues, and Hip Hop into a style that's both authentic and timeless. Passionate about music since 2001, his journey began early, writing and performing his own music by the age of 16 and launching his professional career at just 19.</p>
+                    <p>Known for his relatable lyrics, smooth vocal delivery, and emotional depth, Mr. Versatile has built a reputation for creating music that connects across generations. His dedication to craft led to the formation of Versatile Minds Entertainment, a platform that continues to push independent Southern music forward.</p>
+                    <p><strong>Latest Release: IN BETWEEN TIME</strong><br>
+                    Tracks: LAWN BUNKERS (STAR OUT), 2 TILL NANAS, CAN'T KEEP HOLDING ON, LIGHTS ON, MECHANICAL BULL</p>
+                </div>
+                <div class="artist-actions">
+                    <a href="#music" class="btn-small">LISTEN NOW</a>
+                    <a href="#videos" class="btn-small">WATCH REEL</a>
+                    <a href="https://www.facebook.com/people/Mr-Versatile-aka-Lil-Daddy/100092254616148/" target="_blank" class="btn-small">FACEBOOK</a>
+                    <button class="btn-small" onclick="expandBio(this)">READ MORE</button>
+                </div>
+            </div>
+
+            <!-- S.DOT -->
+            <div class="artist-card red-glow">
+                <span class="artist-badge">CO-CEO / ARTIST</span>
+                <h3 class="kinetic-title artist-name">S.DOT</h3>
+                <div class="artist-aka">aka Shaun Allen / 7Foota</div>
+                <div class="artist-genre">R&B / Southern Soul</div>
+                <div class="artist-bio">
+                    <p>Shaun Allen, also known as S.Dot or 7Foota, is a Detroit-born recording artist whose music blends raw emotion with authentic storytelling. Raised in the heart of Detroit, Shaun developed an early connection to music—drawn to rhythms and melodies that fueled his creativity and shaped his sound.</p>
+                    <p>Now based in Louisiana for over two decades, Shaun has refined his artistry and established himself as a respected voice in R&B and Soul. As an artist and Co-CEO of Versatile Minds Entertainment, he brings both passion and leadership to the culture.</p>
+                    <p>Shaun Allen's music is rooted in vivid storytelling—crafted to make listeners feel, see, and experience every moment. With standout songs like "Backstabbers" and "Mind Playing Tricks," his work resonates with true music lovers who appreciate depth, honesty, and real-life emotion.</p>
+                </div>
+                <div class="artist-actions">
+                    <a href="#music" class="btn-small">LISTEN NOW</a>
+                    <a href="#videos" class="btn-small">WATCH VIDEO</a>
+                    <button class="btn-small" onclick="expandBio(this)">READ MORE</button>
+                </div>
+            </div>
+
+            <!-- ATF -->
+            <div class="artist-card red-glow">
+                <span class="artist-badge">RECORDING ARTIST</span>
+                <h3 class="kinetic-title artist-name">ATF</h3>
+                <div class="artist-genre">Hip Hop</div>
+                <div class="artist-bio">
+                    <p>Raw energy and sharp wordplay from the streets. ATF brings unfiltered authenticity to every track, delivering powerful narratives that resonate with those who understand the grind. His music is a testament to perseverance and street wisdom.</p>
+                    <p><strong>Latest Project: No Filter (Album)</strong></p>
+                </div>
+                <div class="artist-actions">
+                    <a href="#music" class="btn-small">LISTEN NOW</a>
+                    <button class="btn-small" onclick="expandBio(this)">READ MORE</button>
+                </div>
+            </div>
+
+            <!-- STOKA P -->
+            <div class="artist-card red-glow">
+                <span class="artist-badge">RECORDING ARTIST</span>
+                <h3 class="kinetic-title artist-name">STOKA P</h3>
+                <div class="artist-genre">Hip Hop</div>
+                <div class="artist-bio">
+                    <p>Street anthems with clever hooks. Stoka P delivers certified bangers that capture the essence of urban life with razor-sharp precision. His ability to craft memorable choruses and powerful verses makes him a standout voice in contemporary hip hop.</p>
+                    <p><strong>Latest Project: Street Certified (Album)</strong></p>
+                </div>
+                <div class="artist-actions">
+                    <a href="#music" class="btn-small">LISTEN NOW</a>
+                    <button class="btn-small" onclick="expandBio(this)">READ MORE</button>
+                </div>
+            </div>
+
+            <!-- NOX -->
+            <div class="artist-card red-glow">
+                <span class="artist-badge">AI ARTIST / INNOVATOR</span>
+                <h3 class="kinetic-title artist-name">NOX</h3>
+                <div class="artist-aka">The Future of Hip Hop</div>
+                <div class="artist-genre">AI Hip Hop / Experimental</div>
+                <div class="artist-bio">
+                    <p>NOX represents the convergence of human creativity and artificial intelligence. A 15-year-old virtual rapper breaking boundaries between technology and artistry. NOX embodies VME's commitment to innovation, proving that the future of music is limitless.</p>
+                    <p>Through cutting-edge AI technology, NOX delivers authentic hip hop that challenges perceptions and pushes the culture forward. This is more than a virtual artist—it's a movement toward the next evolution of music creation.</p>
+                </div>
+                <div class="artist-actions">
+                    <a href="#music" class="btn-small">EXPERIENCE NOX</a>
+                    <button class="btn-small" onclick="expandBio(this)">LEARN MORE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEANUT FEATURED SECTION -->
+        <div class="featured">
+            <h3 class="kinetic-title" style="font-size: 2.5rem; margin-bottom: 1.5rem;">BEANUT</h3>
+            <div style="color: var(--red); font-weight: 700; margin-bottom: 1rem;">MANAGER / PRODUCER / DIRECTOR / EXECUTIVE</div>
+            <div style="color: #CCC; line-height: 1.8;">
+                <p style="margin-bottom: 1rem;">
+                    Beanut is the embodiment of Versatile Minds Entertainment's mission—creative ownership, cultural truth, and generational vision. Raised in Louisiana, shaped in Detroit, and now based in Ohio, Beanut's journey reflects the sound, struggle, and soul of multiple regions.
+                </p>
+                <p style="margin-bottom: 1rem;">
+                    He is not just an artist, but a manager, producer, creative architect, and serial entrepreneur who understands music as both culture and business. As an artist, Beanut blends hip hop, R&B, Southern soul, reggae, and experimental sounds into music that speaks to love, resilience, wealth consciousness, and community empowerment.
+                </p>
+                <p>
+                    At VME, Beanut is the connective force—bridging art, business, and innovation. Whether developing talent, producing records, or building brands, his work is driven by one principle: <strong style="color: var(--red);">Versatility isn't optional—it's survival.</strong>
+                </p>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#music" class="btn-small red-glow">LISTEN ON SPOTIFY</a>
+                    <a href="#videos" class="btn-small red-glow">WATCH VIDEOS</a>
+                    <a href="https://www.tiktok.com/@beanutvme" target="_blank" class="btn-small">TIKTOK</a>
+                    <a href="https://www.youtube.com/@Beanut___" target="_blank" class="btn-small">YOUTUBE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC SECTION -->
+    <section id="music">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">STREAM THE SOUND</h2>
+            <p class="section-subtitle">
+                Direct access to our full catalog. No gatekeepers. Just pure, unfiltered music from the underground to your ears.
+            </p>
+        </div>
+
+        <div class="player-grid">
+            <div class="player-card load-animate">
+                <h4 style="margin-bottom: 1rem; font-size: 1.3rem;">Beanut - Full Catalog</h4>
+                <iframe src="https://open.spotify.com/embed/artist/5XEn3TNxYLn7uFrqbMGAaB" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="height: 352px;"></iframe>
+            </div>
+            <div class="player-card load-animate">
+                <h4 style="margin-bottom: 1rem; font-size: 1.3rem;">Lil Daddy - Latest Tracks</h4>
+                <iframe src="https://open.spotify.com/embed/artist/0k5pgSCJJTeYgVHdzXnCd6" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="height: 352px;"></iframe>
+            </div>
+            <div class="player-card load-animate">
+                <h4 style="margin-bottom: 1rem; font-size: 1.3rem;">Featured Track</h4>
+                <iframe src="https://open.spotify.com/embed/track/4tstvu3NmGvtfdn5LTeLaP" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="height: 352px;"></iframe>
+            </div>
+        </div>
+
+        <!-- YouTube Music Players -->
+        <div style="margin-top: 4rem;">
+            <h3 class="kinetic-title" style="font-size: 2rem; margin-bottom: 2rem;">WATCH & LISTEN</h3>
+            <div class="player-grid">
+                <div class="player-card load-animate">
+                    <h4 style="margin-bottom: 1rem; font-size: 1.3rem;">S.Dot / Shaun Allen</h4>
+                    <iframe src="https://www.youtube.com/embed/IAV3PH3UGN0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="height: 250px;"></iframe>
+                </div>
+                <div class="player-card load-animate">
+                    <h4 style="margin-bottom: 1rem; font-size: 1.3rem;">Beanut - Channel</h4>
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=UUZCf9vq0LIyasGBzWJFxIkw" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="height: 250px;"></iframe>
+                </div>
+                <div class="player-card load-animate">
+                    <h4 style="margin-bottom: 1rem; font-size: 1.3rem;">VME Official</h4>
+                    <iframe src="https://www.youtube.com/embed/t1vXTX1TGUY" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="height: 250px;"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORE SECTION -->
+    <section id="store">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">THE STORE</h2>
+            <p class="section-subtitle">
+                Music, merch, and exclusives. Own the movement. Support the artists directly.
+            </p>
+        </div>
+
+        <div class="store-grid">
+            <div class="product-card load-animate">
+                <div class="product-image">🎵</div>
+                <div class="product-info">
+                    <div class="product-type">DIGITAL ALBUM</div>
+                    <h3 class="product-title">Southern Mindset</h3>
+                    <div style="color: #999; margin-bottom: 0.5rem;">Lil Daddy</div>
+                    <div class="product-price">$9.99</div>
+                    <button class="btn-small" style="width: 100%;" onclick="addToCart('album-1')">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card load-animate">
+                <div class="product-image">🎵</div>
+                <div class="product-info">
+                    <div class="product-type">DIGITAL ALBUM</div>
+                    <h3 class="product-title">Soul Sessions</h3>
+                    <div style="color: #999; margin-bottom: 0.5rem;">S.Dot</div>
+                    <div class="product-price">$8.99</div>
+                    <button class="btn-small" style="width: 100%;" onclick="addToCart('album-2')">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card load-animate">
+                <div class="product-image">👕</div>
+                <div class="product-info">
+                    <div class="product-type">APPAREL</div>
+                    <h3 class="product-title">VME Logo Tee</h3>
+                    <div style="color: #999; margin-bottom: 0.5rem;">Black / Red / White</div>
+                    <div class="product-price">$29.99</div>
+                    <button class="btn-small" style="width: 100%;" onclick="addToCart('tee-1')">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card load-animate">
+                <div class="product-image">🧥</div>
+                <div class="product-info">
+                    <div class="product-type">APPAREL • PREORDER</div>
+                    <h3 class="product-title">Artist Hoodie</h3>
+                    <div style="color: #999; margin-bottom: 0.5rem;">Limited Edition</div>
+                    <div class="product-price">$54.99</div>
+                    <button class="btn-small" style="width: 100%;" onclick="addToCart('hoodie-1')">PREORDER NOW</button>
+                </div>
+            </div>
+
+            <div class="product-card load-animate">
+                <div class="product-image">📦</div>
+                <div class="product-info">
+                    <div class="product-type">BUNDLE • BEST VALUE</div>
+                    <h3 class="product-title">VME Complete Bundle</h3>
+                    <div style="color: #999; margin-bottom: 0.5rem;">All albums + Exclusive merch</div>
+                    <div class="product-price">$64.99</div>
+                    <button class="btn-small" style="width: 100%;" onclick="addToCart('bundle-1')">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card load-animate">
+                <div class="product-image">🧢</div>
+                <div class="product-info">
+                    <div class="product-type">ACCESSORIES</div>
+                    <h3 class="product-title">Snapback Cap</h3>
+                    <div style="color: #999; margin-bottom: 0.5rem;">Black / Red</div>
+                    <div class="product-price">$24.99</div>
+                    <button class="btn-small" style="width: 100%;" onclick="addToCart('cap-1')">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section id="news">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">LATEST NEWS</h2>
+            <p class="section-subtitle">
+                Stay locked in. Updates, releases, and behind-the-scenes from the VME universe.
+            </p>
+        </div>
+
+        <div class="news-grid">
+            <div class="news-card load-animate">
+                <div class="news-date">JAN 18, 2026</div>
+                <h3 class="news-title">New Single Drops Friday</h3>
+                <div class="news-body">
+                    Exclusive premiere with full video on release night. The underground is about to hear something special. Mark your calendars.
+                </div>
+                <a href="#" class="btn-small">READ MORE</a>
+            </div>
+
+            <div class="news-card load-animate">
+                <div class="news-date">JAN 10, 2026</div>
+                <h3 class="news-title">Studio Diary: Atlanta Sessions</h3>
+                <div class="news-body">
+                    Behind-the-scenes look at the next EP sessions. Raw footage, producer insights, and the creative process revealed.
+                </div>
+                <a href="#" class="btn-small">READ MORE</a>
+            </div>
+
+            <div class="news-card load-animate">
+                <div class="news-date">DEC 22, 2025</div>
+                <h3 class="news-title">VME Partners With Local Schools</h3>
+                <div class="news-body">
+                    Music workshops and mentorship returning this spring. Giving back to the community that raised us. Applications open soon.
+                </div>
+                <a href="#" class="btn-small">READ MORE</a>
+            </div>
+
+            <div class="news-card load-animate">
+                <div class="news-date">DEC 15, 2025</div>
+                <h3 class="news-title">NOX: The Future is Here</h3>
+                <div class="news-body">
+                    Our AI artist NOX breaks new ground with debut virtual performance. The intersection of technology and soul music has arrived.
+                </div>
+                <a href="#" class="btn-small">READ MORE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="events">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">UPCOMING SHOWS</h2>
+            <p class="section-subtitle">
+                Catch us live. Real performances. Real energy. The underground experience you can't stream.
+            </p>
+        </div>
+
+        <div class="event-list">
+            <div class="event-card load-animate">
+                <div class="event-date">
+                    <div class="day">24</div>
+                    <div class="month">FEB</div>
+                </div>
+                <div class="event-info">
+                    <h3>City Hall</h3>
+                    <div class="venue">Jackson, MS</div>
+                </div>
+                <div>
+                    <a href="#" class="btn-small red-glow">GET TICKETS</a>
+                </div>
+            </div>
+
+            <div class="event-card load-animate">
+                <div class="event-date">
+                    <div class="day">12</div>
+                    <div class="month">MAR</div>
+                </div>
+                <div class="event-info">
+                    <h3>Center Stage</h3>
+                    <div class="venue">Atlanta, GA</div>
+                </div>
+                <div>
+                    <a href="#" class="btn-small red-glow">GET TICKETS</a>
+                </div>
+            </div>
+
+            <div class="event-card load-animate">
+                <div class="event-date">
+                    <div class="day">06</div>
+                    <div class="month">APR</div>
+                </div>
+                <div class="event-info">
+                    <h3>Warehouse Live</h3>
+                    <div class="venue">Houston, TX</div>
+                </div>
+                <div>
+                    <a href="#" class="btn-small red-glow">GET TICKETS</a>
+                </div>
+            </div>
+
+            <div class="event-card load-animate">
+                <div class="event-date">
+                    <div class="day">01</div>
+                    <div class="month">MAY</div>
+                </div>
+                <div class="event-info">
+                    <h3>Granada Theater</h3>
+                    <div class="venue">Dallas, TX</div>
+                </div>
+                <div>
+                    <a href="#" class="btn-small red-glow">GET TICKETS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section id="videos">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">VIDEO VAULT</h2>
+            <p class="section-subtitle">
+                Music videos, behind-the-scenes, live sessions. Visual storytelling that matches the music.
+            </p>
+        </div>
+
+        <div class="video-grid">
+            <!-- S.Dot Featured Video -->
+            <div class="video-card load-animate">
+                <iframe src="https://www.youtube.com/embed/IAV3PH3UGN0" title="S.Dot - Featured Video" allowfullscreen></iframe>
+            </div>
+            <!-- VME Videos -->
+            <div class="video-card load-animate">
+                <iframe src="https://www.youtube.com/embed/t1vXTX1TGUY" title="VME Video" allowfullscreen></iframe>
+            </div>
+            <div class="video-card load-animate">
+                <iframe src="https://www.youtube.com/embed/pN_KyBlgcN0" title="VME Video" allowfullscreen></iframe>
+            </div>
+            <div class="video-card load-animate">
+                <iframe src="https://www.youtube.com/embed/SsF-DnvKZf8" title="VME Video" allowfullscreen></iframe>
+            </div>
+            <div class="video-card load-animate">
+                <iframe src="https://www.youtube.com/embed/FTQbiNvZqaY" title="VME Video" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Facebook Embed Section -->
+        <div style="margin-top: 4rem;">
+            <h3 class="kinetic-title" style="font-size: 2rem; margin-bottom: 2rem;">LATEST FROM FACEBOOK</h3>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--gray); padding: 2rem; border: 2px solid var(--gray-light);">
+                    <h4 style="color: var(--red); margin-bottom: 1rem;">Lil Daddy - Latest Reel</h4>
+                    <div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden;">
+                        <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F916388786799880&show_text=false&width=267&t=0" 
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                                scrolling="no" 
+                                frameborder="0" 
+                                allowfullscreen="true" 
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TikTok Section -->
+        <div style="margin-top: 4rem;">
+            <h3 class="kinetic-title" style="font-size: 2rem; margin-bottom: 2rem;">TIKTOK VIBES</h3>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--gray); padding: 2rem; border: 2px solid var(--gray-light); text-align: center;">
+                    <h4 style="color: var(--red); margin-bottom: 1.5rem;">Beanut on TikTok</h4>
+                    <p style="color: #CCC; margin-bottom: 2rem;">Follow @beanutvme for exclusive content, behind-the-scenes, and daily drops.</p>
+                    <a href="https://www.tiktok.com/@beanutvme" target="_blank" class="btn btn-primary red-glow" style="display: inline-block;">
+                        FOLLOW ON TIKTOK
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://www.youtube.com/@versatilemindsent" target="_blank" class="btn btn-primary red-glow">
+                VIEW FULL CHANNEL
+            </a>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section id="newsletter" style="background: linear-gradient(135deg, rgba(192, 0, 0, 0.1), rgba(192, 0, 0, 0.05)); border-top: 2px solid var(--red); border-bottom: 2px solid var(--red);">
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <div class="section-header">
+                <h2 class="kinetic-title section-title text-glow">JOIN THE MOVEMENT</h2>
+                <p class="section-subtitle" style="margin: 2rem auto;">
+                    Get exclusive drops, early access to new releases, behind-the-scenes content, and VIP presale tickets. 
+                    Join the VME family and never miss a beat.
+                </p>
+            </div>
+
+            <div style="background: var(--gray); padding: 3rem; border: 2px solid var(--red); margin-top: 2rem;" class="red-glow">
+                <!-- Mailchimp Embedded Form -->
+                <div id="mc_embed_shell">
+                    <div id="mc_embed_signup">
+                        <form action="https://YOURSITE.us1.list-manage.com/subscribe/post?u=YOURUSERID&amp;id=YOURLISTID" 
+                              method="post" 
+                              id="mc-embedded-subscribe-form" 
+                              name="mc-embedded-subscribe-form" 
+                              class="validate" 
+                              target="_blank">
+                            <div id="mc_embed_signup_scroll">
+                                
+                                <div class="mc-field-group" style="margin-bottom: 1.5rem;">
+                                    <input type="email" 
+                                           name="EMAIL" 
+                                           class="required email" 
+                                           id="mce-EMAIL" 
+                                           required="" 
+                                           value="" 
+                                           placeholder="Your Email Address"
+                                           style="width: 100%; max-width: 500px; padding: 1rem; font-size: 1.1rem; background: var(--black); border: 2px solid var(--gray-light); color: var(--white); font-family: 'Archivo', sans-serif;">
+                                </div>
+
+                                <div class="mc-field-group" style="margin-bottom: 1.5rem;">
+                                    <input type="text" 
+                                           name="FNAME" 
+                                           class="" 
+                                           id="mce-FNAME" 
+                                           value="" 
+                                           placeholder="First Name (Optional)"
+                                           style="width: 100%; max-width: 500px; padding: 1rem; font-size: 1.1rem; background: var(--black); border: 2px solid var(--gray-light); color: var(--white); font-family: 'Archivo', sans-serif;">
+                                </div>
+
+                                <!-- Hidden bot field -->
+                                <div hidden="">
+                                    <input type="hidden" name="tags" value="7706261">
+                                </div>
+                                
+                                <!-- Real people should not fill this in -->
+                                <div style="position: absolute; left: -5000px;" aria-hidden="true">
+                                    <input type="text" name="b_YOURUSERID_YOURLISTID" tabindex="-1" value="">
+                                </div>
+
+                                <div class="clear" style="margin-top: 2rem;">
+                                    <button type="submit" 
+                                            name="subscribe" 
+                                            id="mc-embedded-subscribe" 
+                                            class="btn btn-primary red-glow"
+                                            style="font-size: 1.1rem; padding: 1.2rem 3rem; cursor: pointer; border: none;">
+                                        SUBSCRIBE NOW
+                                    </button>
+                                </div>
+
+                                <div id="mce-responses" style="margin-top: 1rem;">
+                                    <div class="response" id="mce-error-response" style="display: none; color: var(--red);"></div>
+                                    <div class="response" id="mce-success-response" style="display: none; color: #4CAF50;"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <p style="color: #999; margin-top: 2rem; font-size: 0.9rem;">
+                    🔒 We respect your privacy. Unsubscribe anytime. No spam, just pure VME energy.
+                </p>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gray-light);">
+                    <p style="color: var(--red); font-weight: 700; margin-bottom: 1rem;">WHAT YOU'LL GET:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: left; max-width: 700px; margin: 0 auto;">
+                        <div>
+                            <div style="color: var(--red); font-size: 1.5rem; margin-bottom: 0.5rem;">🎵</div>
+                            <strong>New Music First</strong>
+                            <p style="color: #999; font-size: 0.9rem; margin: 0.25rem 0 0;">Early access to releases</p>
+                        </div>
+                        <div>
+                            <div style="color: var(--red); font-size: 1.5rem; margin-bottom: 0.5rem;">🎟️</div>
+                            <strong>VIP Presales</strong>
+                            <p style="color: #999; font-size: 0.9rem; margin: 0.25rem 0 0;">Exclusive ticket access</p>
+                        </div>
+                        <div>
+                            <div style="color: var(--red); font-size: 1.5rem; margin-bottom: 0.5rem;">🎁</div>
+                            <strong>Merch Drops</strong>
+                            <p style="color: #999; font-size: 0.9rem; margin: 0.25rem 0 0;">Limited edition gear</p>
+                        </div>
+                        <div>
+                            <div style="color: var(--red); font-size: 1.5rem; margin-bottom: 0.5rem;">📹</div>
+                            <strong>Behind the Scenes</strong>
+                            <p style="color: #999; font-size: 0.9rem; margin: 0.25rem 0 0;">Studio sessions & more</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-header">
+            <h2 class="kinetic-title section-title">CONNECT</h2>
+            <p class="section-subtitle">
+                For bookings, partnerships, press, or just to say what's up. We're listening.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card load-animate">
+                <h3>Fan Contact</h3>
+                <form onsubmit="handleContact(event, 'fan')">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">SEND MESSAGE</button>
+                </form>
+            </div>
+
+            <div class="contact-card load-animate">
+                <h3>Booking & Business</h3>
+                <form onsubmit="handleContact(event, 'booking')">
+                    <input type="text" name="company" placeholder="Name / Company" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="text" name="type" placeholder="Type: Booking / Press / Sync / Partnership" required>
+                    <textarea name="details" placeholder="Project Details" required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">SUBMIT INQUIRY</button>
+                </form>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <p style="color: #999; margin-bottom: 1rem;">Email us directly:</p>
+            <a href="mailto:versatilemindsent@gmail.com" style="color: var(--red); font-size: 1.5rem; font-weight: 700; text-decoration: none;">
+                versatilemindsent@gmail.com
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>VERSATILE MINDS ENT</h4>
+                <p style="color: #666; line-height: 1.7;">
+                    Independent label. Underground vanguard. Pushing Southern Soul and Hip Hop into the future.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/people/Mr-Versatile-aka-Lil-Daddy/100092254616148/" target="_blank" aria-label="Facebook">FB</a>
+                    <a href="https://www.youtube.com/@versatilemindsent" target="_blank" aria-label="YouTube">YT</a>
+                    <a href="https://www.tiktok.com/@beanutvme" target="_blank" aria-label="TikTok">TT</a>
+                    <a href="https://open.spotify.com/search/LILDADDYVME" target="_blank" aria-label="Spotify">SP</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a href="#roster">Artists</a></li>
+                    <li><a href="#music">Music</a></li>
+                    <li><a href="#store">Store</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>FOLLOW</h4>
+                <ul>
+                    <li><a href="https://www.youtube.com/@versatilemindsent" target="_blank">YouTube (VME)</a></li>
+                    <li><a href="https://www.facebook.com/people/Mr-Versatile-aka-Lil-Daddy/100092254616148/" target="_blank">Facebook (Lil Daddy)</a></li>
+                    <li><a href="https://www.youtube.com/channel/UC3KXld6N-awli_CHvdCB1iQ" target="_blank">YouTube (S.Dot)</a></li>
+                    <li><a href="https://www.tiktok.com/@beanutvme" target="_blank">TikTok (Beanut)</a></li>
+                    <li><a href="https://open.spotify.com/artist/5XEn3TNxYLn7uFrqbMGAaB" target="_blank">Spotify (Beanut)</a></li>
+                    <li><a href="https://www.youtube.com/@Beanut___" target="_blank">YouTube (Beanut)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <ul>
+                    <li><a href="#">Artist Management</a></li>
+                    <li><a href="#">Music Production</a></li>
+                    <li><a href="#">Distribution</a></li>
+                    <li><a href="#">Touring</a></li>
+                    <li><a href="#">Sync Licensing</a></li>
+                    <li><a href="#">Press Kit</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>NEWSLETTER</h4>
+                <p style="color: #666; margin-bottom: 1rem;">
+                    Get the latest drops, shows, and exclusives.
+                </p>
+                <a href="#newsletter" class="btn-small red-glow" style="width: 100%; display: block; text-align: center; text-decoration: none;">
+                    JOIN THE MOVEMENT
+                </a>
+                <p style="color: #666; margin-top: 1rem; font-size: 0.85rem;">
+                    Early access • VIP presales • Exclusive content
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Versatile Minds Entertainment. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;"><a href="#" style="color: #666;">Terms</a> · <a href="#" style="color: #666;">Privacy</a> · <a href="#" style="color: #666;">Returns</a></p>
+        </div>
+    </footer>
+
+    <!-- CART BADGE -->
+    <div class="cart-badge red-glow" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cart-count">0</span>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        function addToCart(itemId) {
+            cart.push(itemId);
+            updateCartCount();
+            showNotification('Added to cart!');
+        }
+        
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        
+        function toggleCart() {
+            alert('Cart: ' + cart.length + ' items\n\nConnect this to your e-commerce backend (Shopify, Stripe, etc.)');
+        }
+        
+        // Form handlers
+        function handleContact(event, type) {
+            event.preventDefault();
+            showNotification('Message sent! We\'ll be in touch soon.');
+            event.target.reset();
+        }
+        
+        // Notification system
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                right: 2rem;
+                background: var(--red);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 0;
+                z-index: 9999;
+                font-weight: 700;
+                animation: slideInRight 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Bio expansion
+        function expandBio(button) {
+            const bio = button.closest('.artist-card').querySelector('.artist-bio');
+            bio.classList.toggle('expanded');
+            button.textContent = bio.classList.contains('expanded') ? 'SHOW LESS' : 'READ MORE';
+        }
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.load-animate').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('#roster').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Enhanced Mailchimp form handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const mailchimpForm = document.getElementById('mc-embedded-subscribe-form');
+            
+            if (mailchimpForm) {
+                mailchimpForm.addEventListener('submit', function(e) {
+                    const emailInput = document.getElementById('mce-EMAIL');
+                    const submitButton = document.getElementById('mc-embedded-subscribe');
+                    
+                    if (emailInput.value && emailInput.value.includes('@')) {
+                        // Disable button and show loading state
+                        submitButton.disabled = true;
+                        submitButton.textContent = 'SUBSCRIBING...';
+                        submitButton.style.opacity = '0.7';
+                        
+                        // Show notification
+                        setTimeout(() => {
+                            showNotification('Subscribing... Check your email to confirm!');
+                        }, 500);
+                        
+                        // Re-enable button after delay
+                        setTimeout(() => {
+                            submitButton.disabled = false;
+                            submitButton.textContent = 'SUBSCRIBE NOW';
+                            submitButton.style.opacity = '1';
+                        }, 3000);
+                    }
+                });
+                
+                // Real-time email validation
+                const emailInput = document.getElementById('mce-EMAIL');
+                if (emailInput) {
+                    emailInput.addEventListener('input', function() {
+                        if (this.value && this.value.includes('@')) {
+                            this.style.borderColor = '#4CAF50';
+                        } else if (this.value) {
+                            this.style.borderColor = 'var(--red)';
+                        } else {
+                            this.style.borderColor = 'var(--gray-light)';
+                        }
+                    });
+                }
+            }
+        });
+        
+        // Add animation styles dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        console.log('%cVERSATILE MINDS ENT', 'color: #C00000; font-size: 24px; font-weight: bold;');
+        console.log('%cThe underground vanguard. Built for the bold.', 'color: #FFFFFF; font-size: 14px;');
+    </script>
+</body>
+</html>
